@@ -27,6 +27,10 @@ instance/
 # Jupyter Notebooks checkpoints
 .ipynb_checkpoints/
 
+# Font files (downloaded dynamically on the fly)
+static/fonts/
+*.ttf
+
 # CatBoost training artifacts (large, not needed for deployment)
 catboost_info/
 

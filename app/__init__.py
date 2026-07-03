@@ -18,6 +18,8 @@ def create_app(config_class=Config):
 
     # Initialize Database
     db.init_app(app)
+    with app.app_context():
+        db.create_all()
 
     # Register blueprints
     from app.routes.api import api_bp
