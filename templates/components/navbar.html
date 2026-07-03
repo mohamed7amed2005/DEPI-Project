@@ -1,0 +1,53 @@
+<!-- Navigation Header Component -->
+<nav class="sticky top-0 z-50 bg-white/40 dark:bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-outline-variant/30 dark:border-white/10 h-20 shadow-sm flex items-center">
+  <div class="flex justify-between items-center w-full px-md md:px-lg max-w-container-max mx-auto h-20 z-50">
+    
+    <!-- Logo -->
+    <div class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary" data-icon="monitor_heart">
+        monitor_heart
+      </span>
+      <span class="en-text">
+        <a href="/">DiabetesAI</a>
+      </span>
+      <span class="ar-text hidden">
+        <a href="/">ديابيتس للذكاء الاصطناعي</a>
+      </span>
+    </div>
+    
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-lg">
+      <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="/" id="nav-home">
+        <span class="en-text">Home</span>
+        <span class="ar-text hidden">الرئيسية</span>
+      </a>
+      <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="/#features" id="nav-features">
+        <span class="en-text">Features</span>
+        <span class="ar-text hidden">المميزات</span>
+      </a>
+      <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="/#how-it-works" id="nav-process">
+        <span class="en-text">Process</span>
+        <span class="ar-text hidden">العملية</span>
+      </a>
+      <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="/history" id="nav-history">
+        <span class="en-text">History</span>
+        <span class="ar-text hidden">سجل الفحوصات</span>
+      </a>
+      <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md" href="/chat" id="nav-chat">
+        <span class="en-text">AI Assistant</span>
+        <span class="ar-text hidden">المساعد الذكي</span>
+      </a>
+    </div>
+    
+    <!-- Right side controls -->
+    <div class="flex items-center gap-4">
+      {% include 'components/language_switcher.html' %}
+      {% include 'components/theme_toggle.html' %}
+      
+      <a href="/prediction" class="bg-primary text-on-primary px-sm md:px-md py-2.5 rounded-full font-label-md text-label-md font-bold scale-95 active:scale-90 transition-transform shadow-lg shadow-primary/20 hover:scale-100 text-center block">
+        <span class="en-text">Predict Now</span>
+        <span class="ar-text hidden">توقع الآن</span>
+      </a>
+    </div>
+  </div>
+</nav>

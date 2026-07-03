@@ -1,0 +1,42 @@
+/* =========================================================
+   history.css — Prediction History Page Styles
+   ========================================================= */
+table {
+    border-collapse: collapse;
+}
+
+/* Make the table horizontally scrollable on mobile */
+.history-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0.75rem;
+}
+
+/* Minimum width to prevent column squishing */
+.history-table-wrapper table {
+    min-width: 600px;
+}
+
+/* History cards alternative (mobile-first card layout) */
+@media (max-width: 768px) {
+    .history-desktop-table {
+        display: none;
+    }
+    .history-mobile-cards {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .history-mobile-cards {
+        display: none !important;
+    }
+}
+
+/* Empty state */
+.history-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+}

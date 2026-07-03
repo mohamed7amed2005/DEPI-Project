@@ -1,0 +1,43 @@
+/* =========================================================
+   results.css — Results Dashboard Page Styles
+   ========================================================= */
+
+/* Risk gauge SVG animation */
+#results-risk-circle {
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transform-origin: center;
+    transition: stroke-dashoffset 1.5s ease-out;
+}
+
+/* Cards — stack vertically on mobile */
+@media (max-width: 640px) {
+    .results-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Recommendation cards — full width, smaller padding */
+    .results-card {
+        padding: 0.875rem;
+    }
+
+    /* Risk circle — smaller on mobile */
+    .risk-gauge-container svg {
+        width: 160px;
+        height: 160px;
+    }
+
+    /* Calorie bars — single column */
+    .calorie-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* PDF download button hover animation */
+#results-pdf-btn {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#results-pdf-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 80, 203, 0.25);
+}

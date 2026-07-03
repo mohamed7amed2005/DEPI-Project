@@ -1,0 +1,605 @@
+{% extends 'base.html' %}
+
+{% block title %}DiabetesAI | Risk Assessment Questionnaire{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/static/css/prediction.css" />
+{% endblock %}
+
+{% block content %}
+<div class="max-w-container-max mx-auto px-md md:px-lg py-xl">
+  <div class="glass-card bg-white/60 dark:bg-[#1a1a1a]/60 backdrop-blur-2xl rounded-3xl p-md md:p-xl border border-outline-variant/30 dark:border-white/10 shadow-2xl relative overflow-hidden">
+    
+    <!-- Wizard Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-sm border-b border-outline-variant/30 dark:border-white/10 pb-md mb-lg">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed flex items-center gap-2 font-bold">
+          <span class="material-symbols-outlined text-3xl">clinical_notes</span>
+          <span class="en-text">Diabetes Risk Assessment</span>
+          <span class="ar-text hidden">تقييم مخاطر السكري</span>
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-1">
+          <span class="en-text">Please fill out all medical questionnaire details carefully.</span>
+          <span class="ar-text hidden">يرجى ملء جميع تفاصيل الاستبيان الطبي بعناية.</span>
+        </p>
+      </div>
+      <a href="/" class="px-md py-2 rounded-full border border-outline-variant hover:bg-surface-variant/40 dark:border-white/20 dark:hover:bg-white/10 text-on-surface dark:text-gray-200 transition-colors font-label-md text-label-md">
+        <span class="en-text">Cancel</span>
+        <span class="ar-text hidden">إلغاء</span>
+      </a>
+    </div>
+
+    <!-- Animated Progress Tracker -->
+    <div class="mb-xl">
+      <div class="flex justify-between items-center mb-sm">
+        <span class="font-label-md text-label-md font-semibold text-primary dark:text-primary-fixed" id="wizard-step-label">
+          Step 1 of 5: Personal Information
+        </span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400" id="wizard-progress-percent">
+          20% Complete
+        </span>
+      </div>
+      <div class="w-full h-2.5 bg-outline-variant/30 dark:bg-white/10 rounded-full overflow-hidden">
+        <div id="wizard-progress-bar" class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 rounded-full" style="width: 20%;"></div>
+      </div>
+      <!-- Steps indicators (dots) -->
+      <div class="flex justify-between mt-sm px-1">
+        <span class="step-dot w-3 h-3 rounded-full bg-primary transition-colors duration-300"></span>
+        <span class="step-dot w-3 h-3 rounded-full bg-outline-variant/50 dark:bg-white/10 transition-colors duration-300"></span>
+        <span class="step-dot w-3 h-3 rounded-full bg-outline-variant/50 dark:bg-white/10 transition-colors duration-300"></span>
+        <span class="step-dot w-3 h-3 rounded-full bg-outline-variant/50 dark:bg-white/10 transition-colors duration-300"></span>
+        <span class="step-dot w-3 h-3 rounded-full bg-outline-variant/50 dark:bg-white/10 transition-colors duration-300"></span>
+      </div>
+    </div>
+
+    <!-- Form Wizard Wrapper -->
+    <form id="prediction-wizard-form" novalidate class="space-y-lg">
+      
+      <!-- STEP 1: Personal Info -->
+      <div class="wizard-step-pane" data-step="1">
+        <!-- Step 1 Banner -->
+        <div class="flex items-center gap-4 bg-primary/5 dark:bg-primary-fixed/5 rounded-2xl p-md mb-lg border border-primary/10">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-primary dark:text-primary-fixed text-3xl" style="font-variation-settings:'FILL' 1;">badge</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white text-sm">
+              <span class="en-text">Personal Information</span>
+              <span class="ar-text hidden">المعلومات الشخصية</span>
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-0.5">
+              <span class="en-text">Tell us about yourself — age, gender, and body measurements.</span>
+              <span class="ar-text hidden">أخبرنا عن نفسك — العمر والجنس والقياسات الجسدية.</span>
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="age">
+              <span class="en-text">Age (years) *</span>
+              <span class="ar-text hidden">العمر (سنوات) *</span>
+            </label>
+            <input type="number" name="age" id="age" min="18" max="120" placeholder="e.g. 45" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter a valid age between 18 and 120.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="gender">
+              <span class="en-text">Gender *</span>
+              <span class="ar-text hidden">الجنس *</span>
+            </label>
+            <select name="gender" id="gender" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="" disabled selected class="en-text">Select Gender</option>
+              <option value="" disabled selected class="ar-text hidden">اختر الجنس</option>
+              <option value="Female" class="en-text">Female</option>
+              <option value="Female" class="ar-text hidden">أنثى</option>
+              <option value="Male" class="en-text">Male</option>
+              <option value="Male" class="ar-text hidden">ذكر</option>
+            </select>
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please select your gender.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="height">
+              <span class="en-text">Height (cm) *</span>
+              <span class="ar-text hidden">الطول (سم) *</span>
+            </label>
+            <input type="number" name="height" id="height" min="100" max="250" placeholder="e.g. 170" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter height between 100cm and 250cm.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="weight">
+              <span class="en-text">Weight (kg) *</span>
+              <span class="ar-text hidden">الوزن (كجم) *</span>
+            </label>
+            <input type="number" name="weight" id="weight" min="30" max="250" placeholder="e.g. 75" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter weight between 30kg and 250kg.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Lifestyle -->
+      <div class="wizard-step-pane hidden" data-step="2">
+        <!-- Step 2 Banner -->
+        <div class="flex items-center gap-4 bg-secondary/5 dark:bg-secondary-fixed/5 rounded-2xl p-md mb-lg border border-secondary/10">
+          <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-3xl" style="font-variation-settings:'FILL' 1;">self_improvement</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white text-sm">
+              <span class="en-text">Lifestyle & Daily Habits</span>
+              <span class="ar-text hidden">نمط الحياة والعادات اليومية</span>
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-0.5">
+              <span class="en-text">Activity level, sleep, diet quality, and habits that affect your health.</span>
+              <span class="ar-text hidden">مستوى النشاط والنوم وجودة النظام الغذائي والعادات المؤثرة على صحتك.</span>
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="physical_activity_minutes_per_week">
+              <span class="en-text">Weekly Physical Activity (minutes) *</span>
+              <span class="ar-text hidden">النشاط البدني الأسبوعي (بالدقائق) *</span>
+            </label>
+            <input type="number" name="physical_activity_minutes_per_week" id="physical_activity_minutes_per_week" min="0" max="1500" placeholder="e.g. 150" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter minutes between 0 and 1500.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="sleep_hours_per_day">
+              <span class="en-text">Sleep Hours per day *</span>
+              <span class="ar-text hidden">ساعات النوم يومياً *</span>
+            </label>
+            <input type="number" name="sleep_hours_per_day" id="sleep_hours_per_day" min="3" max="20" step="0.5" placeholder="e.g. 7.5" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter hours between 3 and 20.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="diet_score">
+              <span class="en-text">Diet Score (1-10) *</span>
+              <span class="ar-text hidden">مؤشر جودة النظام الغذائي (1-10) *</span>
+            </label>
+            <div class="flex items-center gap-4">
+              <input type="range" name="diet_score" id="diet_score" min="1" max="10" step="0.5" value="5" required
+                class="w-full accent-primary h-2 bg-outline-variant/30 rounded-lg appearance-none cursor-pointer">
+              <span id="diet-score-badge" class="px-3 py-1 rounded bg-primary-container text-primary font-bold">5.0</span>
+            </div>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-1">
+              <span class="en-text">1 = Highly processed/sugary, 10 = Wholesome/rich in fiber.</span>
+              <span class="ar-text hidden">1 = سكري/مصنع للغاية، 10 = صحي/غني بالألياف.</span>
+            </p>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="smoking_status">
+              <span class="en-text">Smoking Status *</span>
+              <span class="ar-text hidden">حالة التدخين *</span>
+            </label>
+            <select name="smoking_status" id="smoking_status" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="" disabled selected class="en-text">Select Smoking Status</option>
+              <option value="" disabled selected class="ar-text hidden">اختر حالة التدخين</option>
+              <option value="Never" class="en-text">Never Smoked</option>
+              <option value="Never" class="ar-text hidden">لم أدخن مطلقاً</option>
+              <option value="Former" class="en-text">Former Smoker</option>
+              <option value="Former" class="ar-text hidden">مدخن سابق</option>
+              <option value="Current" class="en-text">Current Smoker</option>
+              <option value="Current" class="ar-text hidden">مدخن حالي</option>
+            </select>
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please select smoking status.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="alcohol_consumption_per_week">
+              <span class="en-text">Alcohol Drinks per week *</span>
+              <span class="ar-text hidden">المشروبات الكحولية أسبوعياً *</span>
+            </label>
+            <input type="number" name="alcohol_consumption_per_week" id="alcohol_consumption_per_week" min="0" max="100" placeholder="e.g. 0" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter positive integer.</span>
+          </div>
+
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="screen_time_hours_per_day">
+              <span class="en-text">Daily Screen Time (hours) *</span>
+              <span class="ar-text hidden">وقت الشاشة اليومي (بالساعات) *</span>
+            </label>
+            <input type="number" name="screen_time_hours_per_day" id="screen_time_hours_per_day" min="0" max="24" step="0.5" placeholder="e.g. 5" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-xs text-error dark:text-error-fixed mt-1 hidden field-error-msg">Please enter hours between 0 and 24.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Demographics & Medical History -->
+      <div class="wizard-step-pane hidden" data-step="3">
+        <!-- Step 3 Banner -->
+        <div class="flex items-center gap-4 bg-tertiary/5 dark:bg-tertiary-fixed/5 rounded-2xl p-md mb-lg border border-tertiary/10">
+          <div class="w-14 h-14 rounded-xl bg-tertiary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-tertiary dark:text-tertiary-fixed text-3xl" style="font-variation-settings:'FILL' 1;">family_restroom</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white text-sm">
+              <span class="en-text">Medical History & Demographics</span>
+              <span class="ar-text hidden">التاريخ الطبي والبيانات الديموغرافية</span>
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-0.5">
+              <span class="en-text">Family medical history, chronic conditions, and socioeconomic factors.</span>
+              <span class="ar-text hidden">التاريخ الطبي العائلي والحالات المزمنة والعوامل الاجتماعية والاقتصادية.</span>
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          
+          <!-- Family History -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-2 font-semibold">
+              <span class="en-text">Family History of Diabetes *</span>
+              <span class="ar-text hidden">تاريخ عائلي للإصابة بالسكري *</span>
+            </label>
+            <div class="flex gap-4">
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="family_history_diabetes" value="Yes" required class="w-4 h-4 text-primary">
+                <span class="en-text">Yes</span><span class="ar-text hidden">نعم</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="family_history_diabetes" value="No" checked required class="w-4 h-4 text-primary">
+                <span class="en-text">No</span><span class="ar-text hidden">لا</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Hypertension -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-2 font-semibold">
+              <span class="en-text">Hypertension History (High BP) *</span>
+              <span class="ar-text hidden">تاريخ الإصابة بضغط الدم المرتفع *</span>
+            </label>
+            <div class="flex gap-4">
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="hypertension_history" value="Yes" required class="w-4 h-4 text-primary">
+                <span class="en-text">Yes</span><span class="ar-text hidden">نعم</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="hypertension_history" value="No" checked required class="w-4 h-4 text-primary">
+                <span class="en-text">No</span><span class="ar-text hidden">لا</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Cardiovascular History -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-2 font-semibold">
+              <span class="en-text">Cardiovascular Disease History *</span>
+              <span class="ar-text hidden">تاريخ أمراض القلب والشرايين *</span>
+            </label>
+            <div class="flex gap-4">
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="cardiovascular_history" value="Yes" required class="w-4 h-4 text-primary">
+                <span class="en-text">Yes</span><span class="ar-text hidden">نعم</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer bg-surface-variant/20 dark:bg-[#2c2c2c] px-md py-3 rounded-xl border border-outline-variant/30 flex-1">
+                <input type="radio" name="cardiovascular_history" value="No" checked required class="w-4 h-4 text-primary">
+                <span class="en-text">No</span><span class="ar-text hidden">لا</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Income Level -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="income_level">
+              <span class="en-text">Household Income Level *</span>
+              <span class="ar-text hidden">مستوى دخل الأسرة *</span>
+            </label>
+            <select name="income_level" id="income_level" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="Middle" selected class="en-text">Middle</option>
+              <option value="Middle" class="ar-text hidden">متوسط</option>
+              <option value="Low" class="en-text">Low</option>
+              <option value="Low" class="ar-text hidden">منخفض</option>
+              <option value="Lower-Middle" class="en-text">Lower-Middle</option>
+              <option value="Lower-Middle" class="ar-text hidden">أقل من المتوسط</option>
+              <option value="Upper-Middle" class="en-text">Upper-Middle</option>
+              <option value="Upper-Middle" class="ar-text hidden">أعلى من المتوسط</option>
+              <option value="High" class="en-text">High</option>
+              <option value="High" class="ar-text hidden">مرتفع</option>
+            </select>
+          </div>
+
+          <!-- Education Level -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="education_level">
+              <span class="en-text">Education Level *</span>
+              <span class="ar-text hidden">المستوى التعليمي *</span>
+            </label>
+            <select name="education_level" id="education_level" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="Graduate" selected class="en-text">Graduate / College Degree</option>
+              <option value="Graduate" class="ar-text hidden">جامعي / بكالوريوس</option>
+              <option value="No formal" class="en-text">No formal education</option>
+              <option value="No formal" class="ar-text hidden">بدون تعليم رسمي</option>
+              <option value="Highschool" class="en-text">High School</option>
+              <option value="Highschool" class="ar-text hidden">ثانوية عامة</option>
+              <option value="Postgraduate" class="en-text">Postgraduate Degree (MA/PhD)</option>
+              <option value="Postgraduate" class="ar-text hidden">دراسات عليا (ماجستير/دكتوراه)</option>
+            </select>
+          </div>
+
+          <!-- Employment Status -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="employment_status">
+              <span class="en-text">Employment Status *</span>
+              <span class="ar-text hidden">حالة التوظيف *</span>
+            </label>
+            <select name="employment_status" id="employment_status" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="Employed" selected class="en-text">Employed</option>
+              <option value="Employed" class="ar-text hidden">موظف</option>
+              <option value="Unemployed" class="en-text">Unemployed</option>
+              <option value="Unemployed" class="ar-text hidden">عاطل عن العمل</option>
+              <option value="Student" class="en-text">Student</option>
+              <option value="Student" class="ar-text hidden">طالب</option>
+              <option value="Retired" class="en-text">Retired</option>
+              <option value="Retired" class="ar-text hidden">متقاعد</option>
+            </select>
+          </div>
+
+          <!-- Ethnicity -->
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface dark:text-gray-200 mb-xs font-semibold" for="ethnicity">
+              <span class="en-text">Ethnicity *</span>
+              <span class="ar-text hidden">العرق / الخلفية *</span>
+            </label>
+            <select name="ethnicity" id="ethnicity" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+              <option value="Asian" selected class="en-text">Asian</option>
+              <option value="Asian" class="ar-text hidden">آسيوي</option>
+              <option value="White" class="en-text">White / Caucasian</option>
+              <option value="White" class="ar-text hidden">أبيض / قوقازي</option>
+              <option value="Black" class="en-text">Black / African descent</option>
+              <option value="Black" class="ar-text hidden">أسود / من أصول أفريقية</option>
+              <option value="Hispanic" class="en-text">Hispanic / Latino</option>
+              <option value="Hispanic" class="ar-text hidden">لاتيني / هسباني</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Clinical Measurements -->
+      <div class="wizard-step-pane hidden" data-step="4">
+        <!-- Step 4 Banner -->
+        <div class="flex items-center gap-4 bg-error/5 dark:bg-error/5 rounded-2xl p-md mb-lg border border-error/10">
+          <div class="w-14 h-14 rounded-xl bg-error/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-error dark:text-error text-3xl" style="font-variation-settings:'FILL' 1;">monitor_heart</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white text-sm">
+              <span class="en-text">Clinical Measurements</span>
+              <span class="ar-text hidden">القياسات السريرية</span>
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-0.5">
+              <span class="en-text">Blood pressure, cholesterol, glucose, and other lab values from your latest check-up.</span>
+              <span class="ar-text hidden">ضغط الدم والكوليسترول والجلوكوز وقيم المختبر الأخرى من آخر فحص طبي.</span>
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-on-surface-variant dark:text-gray-400 mb-sm">
+          <span class="en-text">Note: Providing recent lab reports ensures the highest predictive accuracy. Default clinical baselines are provided.</span>
+          <span class="ar-text hidden">ملاحظة: يوفر تقديم التقارير المخبرية الحديثة أعلى دقة للتوقع. يتم توفير القيم المرجعية الافتراضية.</span>
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="waist_to_hip_ratio">
+              <span class="en-text">Waist-to-Hip Ratio *</span>
+              <span class="ar-text hidden">معدل الخصر إلى الورك *</span>
+            </label>
+            <input type="number" name="waist_to_hip_ratio" id="waist_to_hip_ratio" min="0.4" max="1.5" step="0.01" placeholder="e.g. 0.85" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (0.4 to 1.5). / مطلوب (من 0.4 إلى 1.5).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="systolic_bp">
+              <span class="en-text">Systolic BP (mmHg) *</span>
+              <span class="ar-text hidden">ضغط الانقباضي (مم زئبق) *</span>
+            </label>
+            <input type="number" name="systolic_bp" id="systolic_bp" min="80" max="220" placeholder="e.g. 120" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (80 to 220). / مطلوب (من 80 إلى 220).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="diastolic_bp">
+              <span class="en-text">Diastolic BP (mmHg) *</span>
+              <span class="ar-text hidden">ضغط الانبساطي (مم زئبق) *</span>
+            </label>
+            <input type="number" name="diastolic_bp" id="diastolic_bp" min="40" max="140" placeholder="e.g. 80" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (40 to 140). / مطلوب (من 40 إلى 140).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="heart_rate">
+              <span class="en-text">Heart Rate (bpm) *</span>
+              <span class="ar-text hidden">نبضات القلب (نبضة/د) *</span>
+            </label>
+            <input type="number" name="heart_rate" id="heart_rate" min="40" max="180" placeholder="e.g. 72" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (40 to 180). / مطلوب (من 40 إلى 180).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="cholesterol_total">
+              <span class="en-text">Total Cholesterol *</span>
+              <span class="ar-text hidden">الكوليسترول الكلي *</span>
+            </label>
+            <input type="number" name="cholesterol_total" id="cholesterol_total" min="100" max="450" placeholder="e.g. 200" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (100 to 450). / مطلوب (من 100 إلى 450).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="hdl_cholesterol">
+              <span class="en-text">HDL Cholesterol *</span>
+              <span class="ar-text hidden">كوليسترول HDL النافع *</span>
+            </label>
+            <input type="number" name="hdl_cholesterol" id="hdl_cholesterol" min="15" max="120" placeholder="e.g. 50" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (15 to 120). / مطلوب (من 15 إلى 120).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="ldl_cholesterol">
+              <span class="en-text">LDL Cholesterol *</span>
+              <span class="ar-text hidden">كوليسترول LDL الضار *</span>
+            </label>
+            <input type="number" name="ldl_cholesterol" id="ldl_cholesterol" min="30" max="300" placeholder="e.g. 100" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (30 to 300). / مطلوب (من 30 إلى 300).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="triglycerides">
+              <span class="en-text">Triglycerides *</span>
+              <span class="ar-text hidden">الدهون الثلاثية *</span>
+            </label>
+            <input type="number" name="triglycerides" id="triglycerides" min="50" max="600" placeholder="e.g. 150" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (50 to 600). / مطلوب (من 50 إلى 600).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="glucose_fasting">
+              <span class="en-text">Fasting Glucose *</span>
+              <span class="ar-text hidden">السكر الصائم *</span>
+            </label>
+            <input type="number" name="glucose_fasting" id="glucose_fasting" min="50" max="350" placeholder="e.g. 95" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (50 to 350). / مطلوب (من 50 إلى 350).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="glucose_postprandial">
+              <span class="en-text">Postprandial Glucose *</span>
+              <span class="ar-text hidden">السكر بعد الأكل بساعتين *</span>
+            </label>
+            <input type="number" name="glucose_postprandial" id="glucose_postprandial" min="60" max="450" placeholder="e.g. 140" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (60 to 450). / مطلوب (من 60 إلى 450).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="insulin_level">
+              <span class="en-text">Insulin Level (uIU/mL) *</span>
+              <span class="ar-text hidden">مستوى الإنسولين *</span>
+            </label>
+            <input type="number" name="insulin_level" id="insulin_level" min="2" max="150" placeholder="e.g. 12.0" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (2 to 150). / مطلوب (من 2 إلى 150).</span>
+          </div>
+
+          <div>
+            <label class="block font-label-sm text-label-sm text-on-surface dark:text-gray-200 mb-xs font-semibold" for="hba1c">
+              <span class="en-text">HbA1c (%) *</span>
+              <span class="ar-text hidden">السكر التراكمي (%) *</span>
+            </label>
+            <input type="number" name="hba1c" id="hba1c" min="3.0" max="18.0" step="0.1" placeholder="e.g. 5.4" required
+              class="w-full bg-surface-container-highest dark:bg-[#2c2c2c] text-on-surface dark:text-white rounded-xl border border-outline-variant/50 p-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+            <span class="text-[10px] text-error dark:text-error-fixed mt-1 hidden field-error-msg">Required (3.0 to 18.0). / مطلوب (من 3.0 إلى 18.0).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: Review -->
+      <div class="wizard-step-pane hidden" data-step="5">
+        <!-- Step 5 Banner -->
+        <div class="flex items-center gap-4 bg-primary/5 dark:bg-primary-fixed/5 rounded-2xl p-md mb-lg border border-primary/10">
+          <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-primary dark:text-primary-fixed text-3xl" style="font-variation-settings:'FILL' 1;">fact_check</span>
+          </div>
+          <div>
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white text-sm">
+              <span class="en-text">Review & Submit</span>
+              <span class="ar-text hidden">مراجعة وإرسال</span>
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-gray-400 mt-0.5">
+              <span class="en-text">Verify all your answers below. Click any row to jump back and edit.</span>
+              <span class="ar-text hidden">تحقق من جميع إجاباتك أدناه. انقر على أي صف للعودة والتعديل.</span>
+            </p>
+          </div>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm mb-sm text-on-surface dark:text-white font-bold">
+          <span class="en-text">Review and Submit</span>
+          <span class="ar-text hidden">مراجعة البيانات وإرسالها</span>
+        </h3>
+        <p class="text-xs text-on-surface-variant dark:text-gray-400 mb-md">
+          <span class="en-text">Please verify all values before clicking Predict. You can click on any row to edit the respective step.</span>
+          <span class="ar-text hidden">يرجى التأكد من صحة جميع القيم قبل الضغط على التوقع. يمكنك الضغط على أي صف لتعديله.</span>
+        </p>
+        <div class="w-full overflow-hidden border border-outline-variant/30 rounded-2xl">
+          <table class="w-full text-left font-body-sm text-body-sm text-on-surface-variant dark:text-gray-300">
+            <thead class="bg-surface-variant/30 text-on-surface dark:text-white font-semibold">
+              <tr>
+                <th class="p-sm"><span class="en-text">Metric</span><span class="ar-text hidden">المؤشر</span></th>
+                <th class="p-sm"><span class="en-text">Value</span><span class="ar-text hidden">القيمة</span></th>
+                <th class="p-sm"><span class="en-text">Step</span><span class="ar-text hidden">الخطوة</span></th>
+              </tr>
+            </thead>
+            <tbody id="wizard-review-table-body" class="divide-y divide-outline-variant/20">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="flex justify-between items-center border-t border-outline-variant/30 dark:border-white/10 pt-lg mt-xl">
+        <button type="button" id="prev-step-btn" class="px-lg py-3 rounded-xl border border-outline-variant/50 text-on-surface hover:bg-surface-variant/40 dark:border-white/20 dark:text-gray-200 dark:hover:bg-white/10 transition-colors font-label-md text-label-md hidden">
+          <span class="en-text">Previous</span>
+          <span class="ar-text hidden">السابق</span>
+        </button>
+        <div class="flex-1"></div>
+        <button type="button" id="next-step-btn" class="px-xl py-3 rounded-xl bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all font-label-md text-label-md">
+          <span class="en-text">Next</span>
+          <span class="ar-text hidden">التالي</span>
+        </button>
+        <button type="submit" id="submit-predict-btn" class="px-xl py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 transition-all font-label-md text-label-md hidden">
+          <span class="en-text">Predict Now</span>
+          <span class="ar-text hidden">توقع الآن</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Loading Animation Overlay -->
+<div id="predict-loading-overlay" class="fixed inset-0 bg-background/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md z-50 flex flex-col justify-center items-center gap-md hidden">
+  <div class="w-24 h-24 relative flex items-center justify-center">
+    <div class="absolute inset-0 border-4 border-primary/20 dark:border-primary-fixed/10 rounded-full"></div>
+    <div class="absolute inset-0 border-4 border-t-primary rounded-full animate-spin"></div>
+    <span class="material-symbols-outlined text-4xl text-primary dark:text-primary-fixed animate-pulse">monitor_heart</span>
+  </div>
+  <div class="text-center">
+    <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white">
+      <span class="en-text">Analyzing Health Profile...</span>
+      <span class="ar-text hidden">جاري تحليل البيانات الصحية...</span>
+    </h3>
+    <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+      <span class="en-text">Running CatBoost predictor and compiling metabolic recommendations.</span>
+      <span class="ar-text hidden">جاري تشغيل خوارزمية التوقع وترتيب التوصيات الأيضية.</span>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/wizard.js"></script>
+{% endblock %}

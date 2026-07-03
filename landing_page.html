@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style="">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DiabetesAI | Precision Predictive Healthcare</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(0, 102, 255, 0.2);
+        }
+
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            bottom: -2rem;
+            width: 2px;
+            background: linear-gradient(to bottom, #0066FF, #10B981);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .step-line-last::after {
+            display: none;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#424656",
+                        "on-tertiary-container": "#fff6f4",
+                        "on-primary-container": "#f8f7ff",
+                        "tertiary-container": "#cc4204",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "outline-variant": "#c2c6d8",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "background": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae1ff",
+                        "secondary-container": "#6cf8bb",
+                        "error": "#ba1a1a",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "inverse-primary": "#b3c5ff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-fixed": "#ffdbd0",
+                        "tertiary": "#a33200",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "primary": "#0050cb",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-primary-fixed": "#001849",
+                        "secondary": "#006c49",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#002113",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727687",
+                        "on-tertiary-fixed": "#390c00",
+                        "surface-container": "#e5eeff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#00714d",
+                        "primary-container": "#0066ff",
+                        "surface-tint": "#0054d6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "xl": "80px",
+                        "base": "4px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "sm": "16px",
+                        "container-max": "1200px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background text-on-surface dark:bg-[#0a0a0a] dark:text-gray-200 selection:bg-primary-fixed selection:text-on-primary-fixed"
+    id="app-body">
+    <!-- Section 1: Sticky Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-white/40 dark:bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-outline-variant/30 dark:border-white/10 h-20 shadow-sm flex items-center">
+        <div class="flex justify-between items-center w-full px-md md:px-lg max-w-container-max mx-auto h-20 z-50">
+            <div
+                class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary" data-icon="monitor_heart">monitor_heart</span>
+                <span class="en-text">DiabetesAI</span>
+                <span class="ar-text hidden">ديابيتس للذكاء الاصطناعي</span>
+            </div>
+            <div class="hidden md:flex items-center gap-lg">
+                <a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary py-2 font-label-md text-label-md"
+                    href="#">
+                    <span class="en-text">Home</span>
+                    <span class="ar-text hidden">الرئيسية</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md"
+                    href="#features">
+                    <span class="en-text">Features</span>
+                    <span class="ar-text hidden">المميزات</span>
+                </a>
+                <a class="text-on-surface-variant dark:text-gray-400 font-medium hover:text-primary dark:hover:text-primary-fixed transition-colors font-label-md text-label-md"
+                    href="#how-it-works">
+                    <span class="en-text">Process</span>
+                    <span class="ar-text hidden">العملية</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- Language Toggle -->
+                <button
+                    class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-outline-variant/50 hover:bg-surface-variant/50 dark:border-white/20 dark:hover:bg-white/10 transition-colors text-on-surface dark:text-gray-200 font-label-md text-label-md"
+                    id="langToggle">
+                    <span class="material-symbols-outlined text-[18px]">language</span>
+                    <span class="font-medium en-text">EN</span>
+                    <span class="font-medium ar-text hidden">عربي</span>
+                </button>
+                <!-- Dark Mode Toggle -->
+                <button
+                    class="w-10 h-10 rounded-full border border-outline-variant/50 hover:bg-surface-variant/50 dark:border-white/20 dark:hover:bg-white/10 flex items-center justify-center transition-colors text-on-surface dark:text-gray-200"
+                    id="themeToggle">
+                    <span class="material-symbols-outlined text-xl hidden dark:block">light_mode</span>
+                    <span class="material-symbols-outlined text-xl block dark:hidden">dark_mode</span>
+                </button>
+                <button
+                    class="bg-primary text-on-primary px-sm md:px-md py-2.5 rounded-full font-label-md text-label-md font-bold scale-95 active:scale-90 transition-transform shadow-lg shadow-primary/20">
+                    <span class="en-text">Predict Now</span>
+                    <span class="ar-text hidden">توقع الآن</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Section 2: Hero Section -->
+    <header class="relative overflow-hidden pt-lg pb-xl px-md md:px-lg max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+            <div class="z-10 space-y-md">
+                <div
+                    class="inline-flex items-center gap-2 bg-primary-container/10 text-primary-container dark:text-primary-fixed px-3 py-1 rounded-full border border-primary-container/20">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="verified"
+                        style="font-variation-settings: 'FILL' 1;">verified</span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider en-text">Clinical Precision
+                        AI</span>
+                    <span class="font-label-sm text-label-sm uppercase tracking-wider ar-text hidden">ذكاء اصطناعي دقيق
+                        سريرياً</span>
+                </div>
+                <h1
+                    class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white">
+                    <span class="en-text">Predict Diabetes Risk <span
+                            class="text-primary dark:text-primary-fixed">Before</span> It Becomes a Problem.</span>
+                    <span class="ar-text hidden">توقع خطر الإصابة بالسكري <span
+                            class="text-primary dark:text-primary-fixed">قبل</span> أن يصبح مشكلة.</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-gray-400 max-w-xl">
+                    <span class="en-text">An AI-powered platform that predicts diabetes risk using machine learning,
+                        then provides personalized nutrition guidance, healthy lifestyle recommendations, and an
+                        intelligent AI assistant.</span>
+                    <span class="ar-text hidden">منصة مدعومة بالذكاء الاصطناعي تتوقع خطر الإصابة بالسكري باستخدام التعلم
+                        الآلي، ثم تقدم إرشادات غذائية مخصصة، وتوصيات لأسلوب حياة صحي، ومساعد ذكاء اصطناعي ذكي.</span>
+                </p>
+                <div class="flex flex-wrap gap-sm">
+                    <button
+                        class="bg-primary text-on-primary px-lg py-4 rounded-xl font-label-md text-label-md font-bold shadow-xl shadow-primary/25 hover:-translate-y-1 transition-all">
+                        <span class="en-text">Start Prediction</span>
+                        <span class="ar-text hidden">ابدأ التوقع</span>
+                    </button>
+                    <button
+                        class="border border-outline-variant bg-white/50 backdrop-blur px-lg py-4 rounded-xl font-label-md text-label-md font-bold hover:bg-white transition-all dark:border-white/20 dark:bg-[#1a1a1a]/50 dark:hover:bg-[#1a1a1a] dark:text-white">
+                        <span class="en-text">Learn More</span>
+                        <span class="ar-text hidden">اعرف المزيد</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 md:flex md:flex-wrap gap-md pt-md">
+                    <div class="flex items-center gap-2 text-secondary font-medium dark:text-secondary-fixed">
+                        <span class="material-symbols-outlined" data-icon="check_circle"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span class="font-label-md text-label-md en-text">AI Powered</span>
+                        <span class="font-label-md text-label-md ar-text hidden">مدعوم بالذكاء الاصطناعي</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-secondary font-medium dark:text-secondary-fixed">
+                        <span class="material-symbols-outlined" data-icon="check_circle"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span class="font-label-md text-label-md en-text">Personalized Diet</span>
+                        <span class="font-label-md text-label-md ar-text hidden">نظام غذائي مخصص</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-secondary font-medium dark:text-secondary-fixed">
+                        <span class="material-symbols-outlined" data-icon="check_circle"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span class="font-label-md text-label-md en-text">Secure</span>
+                        <span class="font-label-md text-label-md ar-text hidden">آمن</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-secondary font-medium dark:text-secondary-fixed">
+                        <span class="material-symbols-outlined" data-icon="check_circle"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        <span class="font-label-md text-label-md en-text">Free to Use</span>
+                        <span class="font-label-md text-label-md ar-text hidden">مجاني للاستخدام</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <div class="absolute inset-0 bg-primary/5 rounded-full blur-[100px] animate-pulse"></div>
+                <div
+                    class="relative w-full aspect-square md:aspect-auto md:h-full rounded-3xl overflow-hidden shadow-2xl border border-white/40 dark:border-white/10">
+                    <img class="w-full h-full object-cover"
+                        data-alt="A clean, high-end medical lifestyle photograph featuring a sophisticated woman checking her health stats on a futuristic digital tablet. The background is a bright, minimalist modern clinic with soft blue and green medical accents and plenty of natural daylight. The image conveys clinical authority, technological precision, and a calm sense of wellness and proactive healthcare."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZU73_NSHIVxY5g86pRcJR5vRuRYrSNtUCwkknAKNTVZBDapEnJcVJOTpC88gqrF4Kq_vqwRKqCwv3cLPsBL3IJUa9ncfpANfFz_NqE47OgAShLi-N0pR1em4My6HgyfxTC4PSvbZxLBdlZkiRdzqF74AzMo5MhjWgqow78xf6BEGTmK_BcTJf4GT6ENjdRScET1Mn14RosbQRdmd1u_e9uJKb7ZDvVtA2ta2y4746WBdzZ7XL0YdH" />
+                    <!-- Glass Stats Overlay -->
+                    <div
+                        class="absolute bottom-6 right-6 glass-card dark:bg-[#121212]/80 dark:border-white/10 p-sm rounded-xl shadow-xl border-l-4 border-primary">
+                        <p
+                            class="font-label-sm text-label-sm text-on-surface-variant dark:text-white uppercase tracking-tighter en-text">
+                            Live Analysis</p>
+                        <p
+                            class="font-label-sm text-label-sm text-on-surface-variant dark:text-white uppercase tracking-tighter ar-text hidden">
+                            تحليل مباشر</p>
+                        <p class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed en-text">
+                            Scanning...</p>
+                        <p
+                            class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed ar-text hidden">
+                            جارٍ المسح...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Section 3: Stats -->
+    <section
+        class="bg-surface-container-low dark:bg-[#0a0a0a] py-lg transition-all duration-1000 opacity-100 border-y border-transparent dark:border-white/5">
+        <div class="max-w-container-max mx-auto px-md md:px-lg">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div
+                    class="bg-white dark:bg-[#121212] p-lg rounded-2xl shadow-[0px_10px_30px_rgba(0,102,255,0.05)] border border-outline-variant/10 dark:border-white/10 text-center hover:-translate-y-2 transition-transform">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed text-4xl mb-4"
+                        data-icon="verified_user">verified_user</span>
+                    <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface dark:text-white">
+                        98%</h3>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 en-text">Prediction
+                        Accuracy</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 ar-text hidden">دقة
+                        التوقع</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-[#121212] p-lg rounded-2xl shadow-[0px_10px_30px_rgba(0,102,255,0.05)] border border-outline-variant/10 dark:border-white/10 text-center hover:-translate-y-2 transition-transform">
+                    <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed text-4xl mb-4"
+                        data-icon="group">group</span>
+                    <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface dark:text-white">
+                        100k+</h3>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 en-text">Data
+                        Points Trained</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 ar-text hidden">
+                        نقاط بيانات مدربة</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-[#121212] p-lg rounded-2xl shadow-[0px_10px_30px_rgba(0,102,255,0.05)] border border-outline-variant/10 dark:border-white/10 text-center hover:-translate-y-2 transition-transform">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed text-4xl mb-4"
+                        data-icon="support_agent">support_agent</span>
+                    <h3 class="font-display-lg-mobile text-display-lg-mobile font-bold text-on-surface dark:text-white">
+                        24/7</h3>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 en-text">AI
+                        Assistant</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant dark:text-gray-400 ar-text hidden">
+                        مساعد ذكي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 4: Features Bento Grid -->
+    <section class="py-xl max-w-container-max mx-auto px-md md:px-lg transition-all duration-1000 opacity-100"
+        id="features">
+        <div class="text-center mb-lg space-y-2">
+            <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white">
+                <span class="en-text">Revolutionary Health Monitoring</span>
+                <span class="ar-text hidden">مراقبة صحية ثورية</span>
+            </h2>
+            <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 max-w-2xl mx-auto">
+                <span class="en-text">Our specialized AI models provide deep insights into your health ecosystem with
+                    clinical-grade accuracy.</span>
+                <span class="ar-text hidden">توفر نماذج الذكاء الاصطناعي المتخصصة لدينا رؤى عميقة لنظامك الصحي بدقة
+                    سريرية.</span>
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+            <!-- Feature 1 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-primary/40 dark:hover:border-primary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary dark:text-primary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl"
+                        data-icon="online_prediction">online_prediction</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">AI Diabetes Prediction</span>
+                    <span class="ar-text hidden">توقع السكري بالذكاء الاصطناعي</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Early detection via multivariate health data analysis and predictive
+                        modeling.</span>
+                    <span class="ar-text hidden">الكشف المبكر عبر تحليل البيانات الصحية متعددة المتغيرات والنمذجة
+                        التنبؤية.</span>
+                </p>
+            </div>
+            <!-- Feature 2 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-secondary/40 dark:hover:border-secondary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary dark:text-secondary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">Personalized Diet Plan</span>
+                    <span class="ar-text hidden">خطة نظام غذائي مخصصة</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Customized nutrition pathways generated specifically for your glycemic
+                        profile.</span>
+                    <span class="ar-text hidden">مسارات غذائية مخصصة تم إنشاؤها خصيصًا لملفك الجلايسيمي.</span>
+                </p>
+            </div>
+            <!-- Feature 3 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-primary/40 dark:hover:border-primary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary dark:text-primary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl" data-icon="fitness_center">fitness_center</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">Exercise Recommendations</span>
+                    <span class="ar-text hidden">توصيات التمارين</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Low-impact and specialized activity logs to stabilize insulin
+                        sensitivity.</span>
+                    <span class="ar-text hidden">سجلات أنشطة متخصصة ومنخفضة التأثير لاستقرار حساسية الأنسولين.</span>
+                </p>
+            </div>
+            <!-- Feature 4 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-secondary/40 dark:hover:border-secondary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary dark:text-secondary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl" data-icon="analytics">analytics</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">BMI &amp; Health Analysis</span>
+                    <span class="ar-text hidden">تحليل مؤشر كتلة الجسم والصحة</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Comprehensive body composition breakdown and trend tracking.</span>
+                    <span class="ar-text hidden">تقسيم شامل لتكوين الجسم وتتبع الاتجاهات.</span>
+                </p>
+            </div>
+            <!-- Feature 5 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-primary/40 dark:hover:border-primary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary dark:text-primary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl" data-icon="history">history</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">Prediction History</span>
+                    <span class="ar-text hidden">سجل التوقعات</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Historical snapshots to monitor progress and long-term health trends.</span>
+                    <span class="ar-text hidden">لقطات تاريخية لمراقبة التقدم والاتجاهات الصحية طويلة المدى.</span>
+                </p>
+            </div>
+            <!-- Feature 6 -->
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-lg rounded-2xl flex flex-col gap-sm hover:border-secondary/40 dark:hover:border-secondary-fixed transition-all group">
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary dark:text-secondary-fixed group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-2xl" data-icon="smart_toy">smart_toy</span>
+                </div>
+                <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                    <span class="en-text">AI Medical Assistant</span>
+                    <span class="ar-text hidden">مساعد طبي ذكي</span>
+                </h4>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">24/7 interactive support for health-related queries and symptom
+                        checking.</span>
+                    <span class="ar-text hidden">دعم تفاعلي على مدار الساعة للاستفسارات المتعلقة بالصحة والتحقق من
+                        الأعراض.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Section 5: How It Works Timeline -->
+    <section class="py-xl bg-surface-container-lowest dark:bg-[#0a0a0a] transition-all duration-1000 opacity-100"
+        id="how-it-works">
+        <div class="max-w-container-max mx-auto px-md md:px-lg">
+            <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white text-center mb-xl">
+                <span class="en-text">Your Path to Predictive Health</span>
+                <span class="ar-text hidden">مسارك للصحة التنبؤية</span>
+            </h2>
+            <div class="max-w-2xl mx-auto space-y-12">
+                <!-- Step 1 -->
+                <div class="flex items-start relative step-line gap-xl">
+                    <div
+                        class="z-10 flex-shrink-0 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/20 relative">
+                        1</div>
+                    <div class="pt-2">
+                        <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                            <span class="en-text">Fill your health information</span>
+                            <span class="ar-text hidden">أدخل معلوماتك الصحية</span>
+                        </h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                            <span class="en-text">Securely input your vital metrics including BMI, glucose levels, and
+                                activity patterns.</span>
+                            <span class="ar-text hidden">أدخل مقاييسك الحيوية بشكل آمن بما في ذلك مؤشر كتلة الجسم
+                                ومستويات الجلوكوز وأنماط النشاط.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex items-start relative step-line gap-xl">
+                    <div
+                        class="z-10 flex-shrink-0 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/20 relative">
+                        2</div>
+                    <div class="pt-2">
+                        <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                            <span class="en-text">AI analyzes your data</span>
+                            <span class="ar-text hidden">الذكاء الاصطناعي يحلل بياناتك</span>
+                        </h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                            <span class="en-text">Our proprietary neural networks cross-reference your stats with
+                                millions of clinical datapoints.</span>
+                            <span class="ar-text hidden">تقوم شبكاتنا العصبية الخاصة بمقارنة إحصائياتك مع ملايين النقاط
+                                البيانية السريرية.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex items-start relative step-line gap-xl">
+                    <div
+                        class="z-10 flex-shrink-0 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/20 relative">
+                        3</div>
+                    <div class="pt-2">
+                        <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                            <span class="en-text">Receive prediction results</span>
+                            <span class="ar-text hidden">استلم نتائج التوقع</span>
+                        </h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                            <span class="en-text">Get an instant, detailed risk report with a high-confidence prediction
+                                score.</span>
+                            <span class="ar-text hidden">احصل على تقرير مخاطر مفصل وفوري مع درجة توقع عالية
+                                الثقة.</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="flex items-start relative step-line-last gap-xl">
+                    <div
+                        class="z-10 flex-shrink-0 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-xl shadow-lg shadow-secondary/20 relative">
+                        4</div>
+                    <div class="pt-2">
+                        <h4 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">
+                            <span class="en-text">Get personalized recommendations</span>
+                            <span class="ar-text hidden">احصل على توصيات مخصصة</span>
+                        </h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                            <span class="en-text">Access actionable steps to mitigate risks and optimize your metabolic
+                                health.</span>
+                            <span class="ar-text hidden">قم بالوصول إلى خطوات قابلة للتنفيذ لتخفيف المخاطر وتحسين صحتك
+                                الأيضية.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 6: Healthy Lifestyle Grid -->
+    <section class="py-xl px-md md:px-lg max-w-container-max mx-auto transition-all duration-1000 opacity-100">
+        <div class="flex flex-col md:flex-row justify-between items-end gap-md mb-lg">
+            <div class="max-w-xl">
+                <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white">
+                    <span class="en-text">Holistic Lifestyle Optimization</span>
+                    <span class="ar-text hidden">تحسين شامل لأسلوب الحياة</span>
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                    <span class="en-text">Sustainable health is built on consistent, science-backed habits.</span>
+                    <span class="ar-text hidden">الصحة المستدامة مبنية على عادات ثابتة ومدعومة علمياً.</span>
+                </p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A macro shot of a vibrant, healthy Mediterranean salad with fresh avocado, leafy greens, and colorful berries. The lighting is bright and airy, with a clean, light-mode clinical aesthetic that feels refreshing and nutritious."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrcIatbSie_xsXVE9IQMP66EbXQH0TQySkoGAeBaC63PPKRfP91bpVlHFZwnRTebq2D_p27v9Fgv3QyO4WXKWOEP_sJaDEKPeAmAW0rMYG-FJLoXi-kl3PDW2LmiA6z7Z2xbOFUbaVGlg-lZYcCXEO7CbpSTKcSZqgkev-y3gtA194NObw5WV7dYTBZ1fOGcVZYWpfqso-ksB0C-VQ3iOZMhyFjMnun7NpBWdVzMG0S57NlmTn6zrY" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">Balanced Diet</span>
+                        <span class="ar-text hidden">نظام غذائي متوازن</span>
+                    </p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A focused person engaged in morning yoga in a bright, modern minimalist studio. Soft sunlight filters through large windows, creating a peaceful and clinical light-mode atmosphere. The focus is on form and movement, representing proactive regular exercise."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwLgMOFsVYt3oTOz1-_g4NjGMP4Mj0Q-dh5ZfcBF0AasayP2kePGNVTPsyPvxsdOx6SSmcxJHTDqkFPcQ1tLYOrvb_DS_dzjsA7jMUJyCR7a-xzU8IltrE49JimTv3kwGqorViXti_gbz5yCCK63bi95IzitBkIL5_d8ut632wgEoQ5iQIcEoabYEMGT6svx4PkOcuWq2d8R1amPJEOH8amXzqmQUOnL631xNiGnp-RRCBQIXaqhKx" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">Regular Exercise</span>
+                        <span class="ar-text hidden">تمارين منتظمة</span>
+                    </p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A modern electronic scale on a clean, white marble bathroom floor. Beside it is a pair of athletic shoes. The scene is professionally lit with a high-end medical aesthetic, representing a commitment to maintaining a healthy weight."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3InxrUo-hE78JQ3AHOUfmbTDOYvZsfwMwbBdrD03PufXy31BO9GVVeQYDSvVf-FbNCpJJGxf_GWfNWsYbdoDHTdFFCwKE_KyIsWcJ0P92ghdurcRxO5Jce1vaV_oHp3I8Sn7L5tPtZdL9F1iBX1QuzvaN5mjumuLSjS-XFI8T_7Voay9F7oGQFckR4BrlqugrGTZqWOsoJFIjeIr2SDKG4dmISOmDno8kBlbBNO9W4eMroFBY35fF" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">Healthy Weight</span>
+                        <span class="ar-text hidden">وزن صحي</span>
+                    </p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A serene bedroom setting with crisp white linens and a smart health tracker on the nightstand. The lighting is soft and calm, evoking a sense of deep restorative sleep. The overall style is clean, modern, and clinical."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwQSdFDIMPq6hNRrsSgJQKCKxLU4S5S_9fuA4FTI4DYj5XRzuUdxWQ_KSd7u8nvi7TuenewrwtWZzSRNz841WrtNhjyhRYICIa4bSOvs5GOOkuw2hYlfyUi_2Bt6kKTTySEZjwRc8-0BayNQYOn3uxiolIMU1VX0mEfHvVK8iLceBN4iuPJdMH1TygYw9HRcc2aILws_eSKpQST_rVVSuo-aKBO--gPQTjyLgLnKjw6hWoPEvj2BZi" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">Good Sleep</span>
+                        <span class="ar-text hidden">نوم جيد</span>
+                    </p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A designer glass water bottle sitting on a minimalist desk with condensation on the glass. The background is a bright, airy office environment. The image is clean and symbolizes hydration and mental clarity."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3XKtY3pfKdaX96ivbhOJ_AoLbOS9OVOOtgmfyNrOPTADID6Q3lDGi-iIsYO9ZJmPnO70phCv-tCdqvkCzpPSC6wrMzsN8O9oEZV2Jy06OQoDA2dWr2b5QieiACL42ZXdi56ysHTdLAhEQVkvtrK0vSitSEOYmzJtLGukGlNCzpfbBuX1qYNJoVLZjVB6yby0mmYnWTL9Ms5lb5Du901x37-IDWYlGRQaqie5QCTvAV365uKA3rOhn" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">Hydration</span>
+                        <span class="ar-text hidden">ترطيب</span>
+                    </p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] group">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    data-alt="A pair of lungs formed by lush green trees in a bright, clean, airy landscape under a clear blue sky. This metaphorical image represents the freshness and health benefits of a smoke-free life, designed in a modern medical art style."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIOp4q_Yyv0iH74FUANlFnEANoPXoi-PeEWusZUKlz97n4xke6YJXewstcfgjOBYYyF5SlYc3wt3G0Q6uOu6Tcx4lbZFPkNTClv0XyB5mYhGpvWZJdVJGISc2JH3400cGw2gr_b9Y8MNqMurKGfNFMvq3_c6YV0FJOFhD3DEcW6qefVqX2LUQJayJvBijcsEqU76W3RIJPJEOI_ul5xnULLhhyvaNHJaC7lfJ3ifWIK5qgGIo8iLn4" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-on-surface/80 dark:from-[#000000]/90 to-transparent flex items-end p-md">
+                    <p class="text-white font-headline-sm text-headline-sm">
+                        <span class="en-text">No Smoking</span>
+                        <span class="ar-text hidden">عدم التدخين</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 7: AI Assistant Mockup -->
+    <section
+        class="py-xl bg-surface-container dark:bg-[#0a0a0a] transition-all duration-1000 opacity-100 border-y border-transparent dark:border-white/5">
+        <div class="max-w-container-max mx-auto px-md md:px-lg grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+            <div class="space-y-md">
+                <h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface dark:text-white">
+                    <span class="en-text">Ask Our AI Assistant</span>
+                    <span class="ar-text hidden">اسأل مساعدنا الذكي</span>
+                </h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-gray-400">
+                    <span class="en-text">Get instant answers to complex medical questions, diet inquiries, or lifestyle
+                        adjustments. Our AI assistant is trained on clinical journals to provide reliable, data-backed
+                        guidance.</span>
+                    <span class="ar-text hidden">احصل على إجابات فورية للأسئلة الطبية المعقدة، واستفسارات النظام
+                        الغذائي، أو تعديلات أسلوب الحياة. تم تدريب مساعدنا الذكي على المجلات السريرية لتقديم إرشادات
+                        موثوقة ومدعومة بالبيانات.</span>
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                            data-icon="auto_awesome">auto_awesome</span>
+                        <span class="font-body-md text-body-md text-on-surface dark:text-gray-200 en-text">Meal planning
+                            based on glucose history</span>
+                        <span class="font-body-md text-body-md text-on-surface dark:text-gray-200 ar-text hidden">تخطيط
+                            الوجبات بناءً على تاريخ الجلوكوز</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                            data-icon="auto_awesome">auto_awesome</span>
+                        <span class="font-body-md text-body-md text-on-surface dark:text-gray-200 en-text">Symptom
+                            analysis &amp; risk mapping</span>
+                        <span class="font-body-md text-body-md text-on-surface dark:text-gray-200 ar-text hidden">تحليل
+                            الأعراض ورسم خرائط المخاطر</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                            data-icon="auto_awesome">auto_awesome</span>
+                        <span class="font-body-md text-body-md text-on-surface dark:text-gray-200 en-text">24/7
+                            Accessibility on any device</span>
+                        <span
+                            class="font-body-md text-body-md text-on-surface dark:text-gray-200 ar-text hidden">إمكانية
+                            الوصول على مدار الساعة على أي جهاز</span>
+                    </li>
+                </ul>
+                <button
+                    class="bg-primary text-on-primary px-lg py-4 rounded-xl font-label-md text-label-md font-bold shadow-xl shadow-primary/25 hover:shadow-2xl transition-all">
+                    <span class="en-text">Start Chatting</span>
+                    <span class="ar-text hidden">ابدأ الدردشة</span>
+                </button>
+            </div>
+            <div
+                class="bg-white dark:bg-[#121212] rounded-3xl shadow-2xl p-sm border border-outline-variant/20 dark:border-white/10 max-w-md mx-auto w-full">
+                <div
+                    class="bg-surface-container-lowest dark:bg-[#0a0a0a] rounded-2xl overflow-hidden border border-outline-variant/10 dark:border-white/10">
+                    <div class="bg-primary p-md flex items-center gap-3 text-on-primary">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                        </div>
+                        <div>
+                            <p class="font-label-md text-label-md font-bold en-text">DiabetesAI Assistant</p>
+                            <p class="font-label-md text-label-md font-bold ar-text hidden">مساعد ديابيتس</p>
+                            <p class="text-[10px] opacity-80 uppercase tracking-widest en-text">Always Active</p>
+                            <p class="text-[10px] opacity-80 uppercase tracking-widest ar-text hidden">نشط دائماً</p>
+                        </div>
+                    </div>
+                    <div class="p-md space-y-md h-[300px] overflow-y-auto">
+                        <div
+                            class="bg-surface-container-high dark:bg-[#1a1a1a] p-sm rounded-tr-2xl rounded-br-2xl rounded-bl-2xl text-on-surface-variant dark:text-gray-200 font-body-md text-body-md max-w-[80%]">
+                            <span class="en-text">Hi! I'm your health assistant. How can I help you optimize your
+                                wellness today?</span>
+                            <span class="ar-text hidden">مرحباً! أنا مساعدك الصحي. كيف يمكنني مساعدتك في تحسين صحتك
+                                اليوم؟</span>
+                        </div>
+                        <div
+                            class="bg-primary-container/10 border border-primary-container/20 dark:border-primary-fixed/20 p-sm rounded-tl-2xl rounded-bl-2xl rounded-br-2xl text-on-surface dark:text-white font-body-md text-body-md max-w-[80%] ml-auto">
+                            <span class="en-text">Can you suggest a low-carb breakfast that helps maintain stable sugar
+                                levels?</span>
+                            <span class="ar-text hidden">هل يمكنك اقتراح فطور منخفض الكربوهيدرات يساعد في الحفاظ على
+                                استقرار مستويات السكر؟</span>
+                        </div>
+                        <div
+                            class="bg-surface-container-high dark:bg-[#1a1a1a] p-sm rounded-tr-2xl rounded-br-2xl rounded-bl-2xl text-on-surface-variant dark:text-gray-200 font-body-md text-body-md max-w-[80%]">
+                            <span class="en-text">Certainly! A great option is a spinach and feta omelet with a side of
+                                sliced avocado. High protein and healthy fats...</span>
+                            <span class="ar-text hidden">بالتأكيد! خيار رائع هو أومليت السبانخ وجبنة الفيتا مع جانب من
+                                شرائح الأفوكادو. بروتين عالي ودهون صحية...</span>
+                        </div>
+                    </div>
+                    <div class="p-sm border-t border-outline-variant/10 dark:border-white/10 flex gap-2">
+                        <div
+                            class="flex-grow bg-surface-container-low dark:bg-[#1a1a1a] rounded-xl px-4 py-2 text-sm text-on-surface-variant dark:text-gray-300">
+                            <span class="en-text">Type your question...</span>
+                            <span class="ar-text hidden">اكتب سؤالك...</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 8: Comparison -->
+    <section class="py-xl max-w-container-max mx-auto px-md md:px-lg transition-all duration-1000 opacity-100">
+        <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white text-center mb-xl">
+            <span class="en-text">Why Choose DiabetesAI?</span>
+            <span class="ar-text hidden">لماذا تختار ديابيتس للذكاء الاصطناعي؟</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Traditional -->
+            <div
+                class="p-lg rounded-2xl border border-outline-variant/30 dark:border-white/10 bg-surface-container-low dark:bg-[#0a0a0a] opacity-80">
+                <h4 class="font-headline-sm text-headline-sm mb-md flex items-center gap-2 dark:text-gray-200">
+                    <span class="material-symbols-outlined text-on-surface-variant dark:text-gray-400"
+                        data-icon="history_edu">history_edu</span>
+                    <span class="en-text">Traditional Care</span>
+                    <span class="ar-text hidden">الرعاية التقليدية</span>
+                </h4>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-on-surface-variant dark:text-gray-400">
+                        <span class="material-symbols-outlined text-error dark:text-[#ffb4ab]"
+                            data-icon="close">close</span>
+                        <span class="en-text">Reactive approach to health</span>
+                        <span class="ar-text hidden">نهج تفاعلي للصحة</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface-variant dark:text-gray-400">
+                        <span class="material-symbols-outlined text-error dark:text-[#ffb4ab]"
+                            data-icon="close">close</span>
+                        <span class="en-text">Generic diet recommendations</span>
+                        <span class="ar-text hidden">توصيات نظام غذائي عامة</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface-variant dark:text-gray-400">
+                        <span class="material-symbols-outlined text-error dark:text-[#ffb4ab]"
+                            data-icon="close">close</span>
+                        <span class="en-text">Limited access to data history</span>
+                        <span class="ar-text hidden">وصول محدود لسجل البيانات</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface-variant dark:text-gray-400">
+                        <span class="material-symbols-outlined text-error dark:text-[#ffb4ab]"
+                            data-icon="close">close</span>
+                        <span class="en-text">Delayed specialist feedback</span>
+                        <span class="ar-text hidden">تأخر ملاحظات الأخصائي</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- DiabetesAI -->
+            <div
+                class="p-lg rounded-2xl border-2 border-primary bg-white dark:bg-[#121212] shadow-2xl relative overflow-hidden">
+                <div
+                    class="absolute top-0 right-0 bg-primary text-on-primary px-4 py-1 rounded-bl-xl font-label-sm text-label-sm uppercase tracking-widest font-bold en-text">
+                    Next Gen</div>
+                <div
+                    class="absolute top-0 right-0 bg-primary text-on-primary px-4 py-1 rounded-bl-xl font-label-sm text-label-sm uppercase tracking-widest font-bold ar-text hidden">
+                    الجيل القادم</div>
+                <h4
+                    class="font-headline-sm text-headline-sm mb-md flex items-center gap-2 text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                    DiabetesAI
+                </h4>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-on-surface dark:text-gray-200">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed"
+                            data-icon="check_circle">check_circle</span>
+                        <span class="en-text">Predictive &amp; proactive monitoring</span>
+                        <span class="ar-text hidden">مراقبة تنبؤية واستباقية</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface dark:text-gray-200">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed"
+                            data-icon="check_circle">check_circle</span>
+                        <span class="en-text">AI-generated custom diet plans</span>
+                        <span class="ar-text hidden">خطط نظام غذائي مخصصة بالذكاء الاصطناعي</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface dark:text-gray-200">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed"
+                            data-icon="check_circle">check_circle</span>
+                        <span class="en-text">Interactive 24/7 AI health assistant</span>
+                        <span class="ar-text hidden">مساعد صحي ذكي تفاعلي على مدار الساعة</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-on-surface dark:text-gray-200">
+                        <span class="material-symbols-outlined text-secondary dark:text-secondary-fixed"
+                            data-icon="check_circle">check_circle</span>
+                        <span class="en-text">Unlimited prediction history tracking</span>
+                        <span class="ar-text hidden">تتبع غير محدود لسجل التوقعات</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Section 9: Testimonials -->
+    <!-- Section 10: FAQ Accordion -->
+    <section class="py-xl max-w-container-max mx-auto px-md md:px-lg transition-all duration-1000 opacity-100">
+        <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white text-center mb-xl">
+            <span class="en-text">Frequently Asked Questions</span>
+            <span class="ar-text hidden">الأسئلة الشائعة</span>
+        </h2>
+        <div class="max-w-3xl mx-auto space-y-md">
+            <details
+                class="group bg-white dark:bg-[#121212] rounded-xl border border-outline-variant/20 dark:border-white/10">
+                <summary class="flex justify-between items-center p-md cursor-pointer list-none">
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 en-text">Is the
+                        prediction 100% accurate?</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 ar-text hidden">هل
+                        التوقع دقيق بنسبة 100%؟</span>
+                    <span
+                        class="material-symbols-outlined transition-transform group-open:rotate-180 dark:text-gray-400"
+                        data-icon="expand_more">expand_more</span>
+                </summary>
+                <div class="p-md pt-0 text-on-surface-variant dark:text-gray-400 font-body-md text-body-md">
+                    <span class="en-text">While our AI model has a 98% accuracy rate based on extensive clinical
+                        datasets, it is intended as a predictive screening tool and should not replace professional
+                        medical diagnosis.</span>
+                    <span class="ar-text hidden">في حين أن نموذج الذكاء الاصطناعي لدينا يتمتع بمعدل دقة يبلغ 98٪ بناءً
+                        على مجموعات بيانات سريرية مكثفة، إلا أنه مخصص كأداة فحص تنبؤية ولا ينبغي أن يحل محل التشخيص
+                        الطبي الاحترافي.</span>
+                </div>
+            </details>
+            <details
+                class="group bg-white dark:bg-[#121212] rounded-xl border border-outline-variant/20 dark:border-white/10">
+                <summary class="flex justify-between items-center p-md cursor-pointer list-none">
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 en-text">How
+                        secure is my health data?</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 ar-text hidden">ما
+                        مدى أمان بياناتي الصحية؟</span>
+                    <span
+                        class="material-symbols-outlined transition-transform group-open:rotate-180 dark:text-gray-400"
+                        data-icon="expand_more">expand_more</span>
+                </summary>
+                <div class="p-md pt-0 text-on-surface-variant dark:text-gray-400 font-body-md text-body-md">
+                    <span class="en-text">We use industry-standard end-to-end encryption and are fully HIPAA-compliant.
+                        Your health data is your own; we never sell it to third parties.</span>
+                    <span class="ar-text hidden">نحن نستخدم تشفيرًا شاملاً متوافقًا مع معايير الصناعة ومتوافقون تمامًا
+                        مع HIPAA. بياناتك الصحية هي ملكك؛ نحن لا نبيعها أبدًا لأطراف ثالثة.</span>
+                </div>
+            </details>
+            <details
+                class="group bg-white dark:bg-[#121212] rounded-xl border border-outline-variant/20 dark:border-white/10">
+                <summary class="flex justify-between items-center p-md cursor-pointer list-none">
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 en-text">Can I use
+                        this for free?</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface dark:text-gray-200 ar-text hidden">هل
+                        يمكنني استخدام هذا مجانًا؟</span>
+                    <span
+                        class="material-symbols-outlined transition-transform group-open:rotate-180 dark:text-gray-400"
+                        data-icon="expand_more">expand_more</span>
+                </summary>
+                <div class="p-md pt-0 text-on-surface-variant dark:text-gray-400 font-body-md text-body-md">
+                    <span class="en-text">Yes! Our core prediction and basic lifestyle recommendations are completely
+                        free to use. Premium features like advanced AI chat and historical data export are available in
+                        our Pro plan.</span>
+                    <span class="ar-text hidden">نعم! التوقع الأساسي والتوصيات الأساسية لأسلوب الحياة مجانية تمامًا
+                        للاستخدام. تتوفر ميزات مميزة مثل دردشة الذكاء الاصطناعي المتقدمة وتصدير البيانات التاريخية في
+                        خطة Pro الخاصة بنا.</span>
+                </div>
+            </details>
+        </div>
+    </section>
+    <!-- Section 11: Final CTA Banner -->
+    <section class="py-xl px-md md:px-lg max-w-container-max mx-auto transition-all duration-1000 opacity-100">
+        <div class="relative bg-primary rounded-3xl p-lg md:p-xl overflow-hidden shadow-2xl">
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white/20 to-transparent pointer-events-none">
+            </div>
+            <div class="relative z-10 text-center space-y-md">
+                <h2
+                    class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary">
+                    <span class="en-text">Take Control of Your Health Today</span>
+                    <span class="ar-text hidden">تحكم في صحتك اليوم</span>
+                </h2>
+                <p class="font-body-lg text-body-lg text-on-primary/80 max-w-2xl mx-auto">
+                    <span class="en-text">Join over 10,000 users who are proactively managing their metabolic health
+                        with DiabetesAI precision.</span>
+                    <span class="ar-text hidden">انضم إلى أكثر من 10,000 مستخدم يديرون صحتهم الأيضية بشكل استباقي بدقة
+                        ديابيتس للذكاء الاصطناعي.</span>
+                </p>
+                <div class="pt-4">
+                    <button
+                        class="bg-white text-primary px-xl py-4 rounded-xl font-headline-sm text-headline-sm font-bold shadow-2xl hover:scale-105 transition-transform">
+                        <span class="en-text">Start Your Free Prediction</span>
+                        <span class="ar-text hidden">ابدأ توقعك المجاني</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 12: Footer -->
+    <section class="py-xl px-md md:px-lg max-w-container-max mx-auto transition-all duration-1000">
+        <div class="text-center mb-lg">
+            <h2 class="font-headline-md text-headline-md text-on-surface dark:text-white">
+                <span class="en-text">The Minds Behind DiabetesAI</span>
+                <span class="ar-text hidden">العقول وراء ديابيتس للذكاء الاصطناعي</span>
+            </h2>
+            <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400 mt-2">
+                <span class="en-text">The dedicated team of experts driving innovation in predictive healthcare.</span>
+                <span class="ar-text hidden">فريق الخبراء المتفاني الذي يقود الابتكار في الرعاية الصحية التنبؤية.</span>
+            </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-md">
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-md rounded-xl flex flex-col items-center text-center gap-3 hover:shadow-xl transition-all border border-outline-variant/20">
+                <div
+                    class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <p class="font-bold text-on-surface dark:text-white">Ahmed Mohamed</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 en-text">AI Engineer</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 ar-text hidden">مهندس ذكاء اصطناعي</p>
+                </div>
+                <a class="text-primary dark:text-primary-fixed hover:scale-110 transition-transform" href="#">
+                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-md rounded-xl flex flex-col items-center text-center gap-3 hover:shadow-xl transition-all border border-outline-variant/20">
+                <div
+                    class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <p class="font-bold text-on-surface dark:text-white">Sara Ali</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 en-text">Frontend Developer</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 ar-text hidden">مطور واجهة أمامية</p>
+                </div>
+                <a class="text-primary dark:text-primary-fixed hover:scale-110 transition-transform" href="#">
+                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-md rounded-xl flex flex-col items-center text-center gap-3 hover:shadow-xl transition-all border border-outline-variant/20">
+                <div
+                    class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <p class="font-bold text-on-surface dark:text-white">Omar Hassan</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 en-text">Data Scientist</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 ar-text hidden">عالم بيانات</p>
+                </div>
+                <a class="text-primary dark:text-primary-fixed hover:scale-110 transition-transform" href="#">
+                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-md rounded-xl flex flex-col items-center text-center gap-3 hover:shadow-xl transition-all border border-outline-variant/20">
+                <div
+                    class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <p class="font-bold text-on-surface dark:text-white">Laila Mahmoud</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 en-text">UX Designer</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 ar-text hidden">مصمم تجربة المستخدم</p>
+                </div>
+                <a class="text-primary dark:text-primary-fixed hover:scale-110 transition-transform" href="#">
+                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+            <div
+                class="glass-card dark:bg-white/5 dark:border-white/10 p-md rounded-xl flex flex-col items-center text-center gap-3 hover:shadow-xl transition-all border border-outline-variant/20">
+                <div
+                    class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary dark:text-primary-fixed">
+                    <span class="material-symbols-outlined text-4xl">person</span>
+                </div>
+                <div>
+                    <p class="font-bold text-on-surface dark:text-white">Youssef Zaki</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 en-text">Backend Developer</p>
+                    <p class="text-xs text-on-surface-variant dark:text-gray-400 ar-text hidden">مطور نهاية خلفية</p>
+                </div>
+                <a class="text-primary dark:text-primary-fixed hover:scale-110 transition-transform" href="#">
+                    <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="py-lg px-md md:px-lg max-w-container-max mx-auto transition-all duration-1000">
+        <div class="flex flex-col items-center gap-md">
+            <h3
+                class="font-label-md text-label-md font-bold text-on-surface-variant dark:text-gray-500 uppercase tracking-widest opacity-60 en-text">
+                In Partnership With</h3>
+            <h3
+                class="font-label-md text-label-md font-bold text-on-surface-variant dark:text-gray-500 uppercase tracking-widest opacity-60 ar-text hidden">
+                بالشراكة مع</h3>
+            <div class="flex justify-center items-center">
+                <div
+                    class="bg-white dark:bg-[#121212] p-md rounded-2xl shadow-sm border border-outline-variant/10 dark:border-white/10 hover:shadow-md transition-all group">
+                    <img alt="DEPI Logo"
+                        class="h-20 md:h-24 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-200 transition-all duration-500"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3uUszzf0eesIOoOeCPz4NzdmXEw1uJG59wOF9-Wt8BEW7LXpheLIKhbhuXFD1KD6QQXDnV5dzjfXgiVHjKomEYreNf2N5_miTMdaqCT4KcSNEwxaNUISGqTQN80Rc9hdDvzpCR9HxIIoJpnaePfpCEQrl0I9NboZVNetfuay8JQHQrvnt_3lU9NS2p8G-149MW-qjNBioZ6Hdfw4a-M-ZOeOMhAo2Y9r8vMpX9FEt5MU0Q3XpqZHQkDw5bnYkIYGQPg" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer
+        class="w-full py-xl px-md md:px-lg max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-lg bg-surface-container-low dark:bg-[#0a0a0a] border-t border-outline-variant/20 dark:border-white/10">
+        <div class="space-y-md">
+            <div
+                class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                    data-icon="monitor_heart">monitor_heart</span>
+                DiabetesAI
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant dark:text-gray-400">
+                <span class="en-text">© 2024 DiabetesAI. Clinical authority meets AI precision.</span>
+                <span class="ar-text hidden">© 2024 ديابيتس للذكاء الاصطناعي. السلطة السريرية تلتقي بدقة الذكاء
+                    الاصطناعي.</span>
+            </p>
+        </div>
+        <div class="space-y-sm">
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest en-text">
+                Platform</h5>
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest ar-text hidden">
+                المنصة</h5>
+            <ul class="space-y-2">
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Prediction Engine</span>
+                        <span class="ar-text hidden">محرك التوقع</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Nutrition Plans</span>
+                        <span class="ar-text hidden">خطط التغذية</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">AI Assistant</span>
+                        <span class="ar-text hidden">مساعد ذكي</span>
+                    </a></li>
+            </ul>
+        </div>
+        <div class="space-y-sm">
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest en-text">
+                Legal</h5>
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest ar-text hidden">
+                قانوني</h5>
+            <ul class="space-y-2">
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Privacy Policy</span>
+                        <span class="ar-text hidden">سياسة الخصوصية</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Terms of Service</span>
+                        <span class="ar-text hidden">شروط الخدمة</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100 underline"
+                        href="#">
+                        <span class="en-text">Medical Disclaimer</span>
+                        <span class="ar-text hidden">إخلاء مسؤولية طبية</span>
+                    </a></li>
+            </ul>
+        </div>
+        <div class="space-y-sm">
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest en-text">
+                Support</h5>
+            <h5
+                class="font-label-md text-label-md font-bold text-on-surface dark:text-gray-200 uppercase tracking-widest ar-text hidden">
+                الدعم</h5>
+            <ul class="space-y-2">
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Contact Support</span>
+                        <span class="ar-text hidden">اتصل بالدعم</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Help Center</span>
+                        <span class="ar-text hidden">مركز المساعدة</span>
+                    </a></li>
+                <li class=""><a
+                        class="font-label-sm text-label-sm text-on-surface-variant dark:text-gray-400 hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100"
+                        href="#">
+                        <span class="en-text">Feedback</span>
+                        <span class="ar-text hidden">ملاحظات</span>
+                    </a></li>
+            </ul>
+        </div>
+    </footer>
+    <script>
+        // Micro-interactions and scroll effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100');
+                        entry.target.classList.remove('translate-y-10');
+                        entry.target.classList.remove('opacity-0');
+                    }
+                });
+            }, observerOptions);
+
+            // Add fade-in effect to major sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const htmlElement = document.documentElement;
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+            });
+
+            // Language Toggle
+            const langToggleBtn = document.getElementById('langToggle');
+            const enTexts = document.querySelectorAll('.en-text');
+            const arTexts = document.querySelectorAll('.ar-text');
+            const appBody = document.getElementById('app-body');
+            let isArabic = false;
+
+            langToggleBtn.addEventListener('click', () => {
+                isArabic = !isArabic;
+
+                if (isArabic) {
+                    appBody.setAttribute('dir', 'rtl');
+                    enTexts.forEach(el => el.classList.add('hidden'));
+                    arTexts.forEach(el => el.classList.remove('hidden'));
+                } else {
+                    appBody.setAttribute('dir', 'ltr');
+                    arTexts.forEach(el => el.classList.add('hidden'));
+                    enTexts.forEach(el => el.classList.remove('hidden'));
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

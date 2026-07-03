@@ -1,0 +1,16 @@
+/* Style overrides for the Landing marketing page */
+.step-line::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 2rem;
+    bottom: -2rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #0066FF, #10B981);
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.step-line-last::after {
+    display: none;
+}
