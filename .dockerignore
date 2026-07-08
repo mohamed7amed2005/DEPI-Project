@@ -1,7 +1,0 @@
-.env
-instance/
-__pycache__/
-*.db
-.git
-.ipynb_checkpoints/
-catboost_info/
