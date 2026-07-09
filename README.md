@@ -41,7 +41,3 @@ This project uses a CatBoost classification model trained on a large-scale healt
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
-## Author
-
-Mohamed Ali — Graduation Project, [Your University Name]
