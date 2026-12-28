@@ -1,0 +1,20 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# CatBoost training logs
+catboost_info/
+
+# Virtual environments & OS files
+.venv/
+venv/
+env/
+.env
+.DS_Store
+Thumbs.db
+
+# Temporary / empty local folders
+New folder/

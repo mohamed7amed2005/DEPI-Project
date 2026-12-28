@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Clinical Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <div>
+                    <h1>Diabetes Clinical Assessment</h1>
+                    <p class="subtitle">Predictive Screening &amp; Personalized Health Report</p>
+                </div>
+            </div>
+
+            <div class="topbar-controls">
+                <div class="preset-actions" aria-label="Demo Clinical Presets">
+                    <button type="button" id="preset-high-btn" class="btn-topbar">Load High-Risk Case</button>
+                    <button type="button" id="preset-healthy-btn" class="btn-topbar btn-topbar-outline">Load Healthy Case</button>
+                </div>
+
+                <div class="completion-box" aria-live="polite">
+                    <span class="completion-label">Form Completion</span>
+                    <div class="completion-row">
+                        <strong id="completion-count">0 / 28</strong>
+                        <div class="progress-track">
+                            <div id="completion-bar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+
+        <!-- STEP 1: LAB REPORT UPLOAD (PARTIAL AUTO-FILL) -->
+        <section class="card" aria-labelledby="upload-heading">
+            <div class="section-header">
+                <div>
+                    <span class="step-tag">STEP 01 — OPTIONAL</span>
+                    <h2 id="upload-heading">Auto-Fill from Lab Reports</h2>
+                    <p class="section-desc">
+                        Upload one or more lab report images or PDFs. Extracted values will populate matching fields
+                        automatically (supports vision models and offline OCR fallback); you can verify them and complete
+                        the rest manually.
+                    </p>
+                </div>
+            </div>
+
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="lab-files" accept="image/*,.pdf" multiple hidden>
+                <div class="upload-content">
+                    <p class="upload-title">Drag and drop lab images here, or <button type="button" class="link-btn"
+                            id="browse-btn">browse files</button></p>
+                    <p class="upload-hint">Supports PNG, JPG, WEBP, PDF. Partial reports are supported.</p>
+                </div>
+            </div>
+
+            <div id="file-list" class="file-list hidden"></div>
+
+            <div class="upload-actions">
+                <button type="button" id="extract-btn" class="btn btn-secondary" disabled>Extract Lab Data</button>
+                <div id="extract-status" class="status-text" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- STEP 2: CLINICAL & LIFESTYLE FORM -->
+        <form id="assessment-form" novalidate>
+
+            <!-- Group 1: Demographics & Socio-Economic -->
+            <section class="card">
+                <div class="section-header">
+                    <span class="step-tag">STEP 02 — CLINICAL INPUT</span>
+                    <h2>1. Demographics &amp; Socio-Economic Profile</h2>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field" data-field="age">
+                        <label for="age">Age <span class="range-hint">Years | 18 – 100 (Integer)</span></label>
+                        <input type="number" id="age" name="age" min="18" max="100" step="1" data-type="int" required
+                            placeholder="e.g., 45">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="gender">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="ethnicity">
+                        <label for="ethnicity">Ethnicity</label>
+                        <select id="ethnicity" name="ethnicity" required>
+                            <option value="">Select ethnicity</option>
+                            <option value="White">White</option>
+                            <option value="Hispanic">Hispanic</option>
+                            <option value="Black">Black</option>
+                            <option value="Asian">Asian</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="education_level">
+                        <label for="education_level">Education Level</label>
+                        <select id="education_level" name="education_level" required>
+                            <option value="">Select education</option>
+                            <option value="No formal">No Formal Education</option>
+                            <option value="Highschool">Highschool</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="income_level">
+                        <label for="income_level">Income Level</label>
+                        <select id="income_level" name="income_level" required>
+                            <option value="">Select income</option>
+                            <option value="Low">Low</option>
+                            <option value="Lower-Middle">Lower-Middle</option>
+                            <option value="Middle">Middle</option>
+                            <option value="Upper-Middle">Upper-Middle</option>
+                            <option value="High">High</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="employment_status">
+                        <label for="employment_status">Employment Status</label>
+                        <select id="employment_status" name="employment_status" required>
+                            <option value="">Select status</option>
+                            <option value="Employed">Employed</option>
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Retired">Retired</option>
+                            <option value="Student">Student</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 2: Lifestyle Factors -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>2. Lifestyle Factors</h2>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field" data-field="smoking_status">
+                        <label for="smoking_status">Smoking Status</label>
+                        <select id="smoking_status" name="smoking_status" required>
+                            <option value="">Select smoking status</option>
+                            <option value="Never">Never</option>
+                            <option value="Former">Former</option>
+                            <option value="Current">Current</option>
+                        </select>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="alcohol_consumption_per_week">
+                        <label for="alcohol_consumption_per_week">Alcohol Consumption <span class="range-hint">Drinks/wk
+                                | 0 – 30 (Integer)</span></label>
+                        <input type="number" id="alcohol_consumption_per_week" name="alcohol_consumption_per_week"
+                            min="0" max="30" step="1" data-type="int" required placeholder="e.g., 0">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="physical_activity_minutes_per_week">
+                        <label for="physical_activity_minutes_per_week">Physical Activity <span
+                                class="range-hint">Min/wk | 0 – 1000 (Integer)</span></label>
+                        <input type="number" id="physical_activity_minutes_per_week"
+                            name="physical_activity_minutes_per_week" min="0" max="1000" step="1" data-type="int"
+                            required placeholder="Target: 150+">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="diet_score">
+                        <label for="diet_score">Diet Quality Score <span class="range-hint">Scale | 0 –
+                                10</span></label>
+                        <input type="number" id="diet_score" name="diet_score" min="0" max="10" step="0.1"
+                            data-type="float" required placeholder="e.g., 6.5">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="sleep_hours_per_day">
+                        <label for="sleep_hours_per_day">Daily Sleep <span class="range-hint">Hours/day | 3 –
+                                12</span></label>
+                        <input type="number" id="sleep_hours_per_day" name="sleep_hours_per_day" min="3" max="12"
+                            step="0.1" data-type="float" required placeholder="Optimal: 7 – 9">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="screen_time_hours_per_day">
+                        <label for="screen_time_hours_per_day">Daily Screen Time <span class="range-hint">Hours/day | 0
+                                – 18</span></label>
+                        <input type="number" id="screen_time_hours_per_day" name="screen_time_hours_per_day" min="0"
+                            max="18" step="0.1" data-type="float" required placeholder="e.g., 4.5">
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 3: Medical & Family History -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>3. Medical &amp; Family History</h2>
+                </div>
+
+                <div class="field-grid field-grid-3">
+                    <div class="field" data-field="family_history_diabetes">
+                        <span class="label-text">Family History of Diabetes</span>
+                        <div class="segmented" role="radiogroup" aria-label="Family History of Diabetes">
+                            <label class="seg-option">
+                                <input type="radio" name="family_history_diabetes" value="0" required>
+                                <span>No (0)</span>
+                            </label>
+                            <label class="seg-option">
+                                <input type="radio" name="family_history_diabetes" value="1">
+                                <span>Yes (1)</span>
+                            </label>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="hypertension_history">
+                        <span class="label-text">History of Hypertension</span>
+                        <div class="segmented" role="radiogroup" aria-label="History of Hypertension">
+                            <label class="seg-option">
+                                <input type="radio" name="hypertension_history" value="0" required>
+                                <span>No (0)</span>
+                            </label>
+                            <label class="seg-option">
+                                <input type="radio" name="hypertension_history" value="1">
+                                <span>Yes (1)</span>
+                            </label>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="cardiovascular_history">
+                        <span class="label-text">Cardiovascular Disease History</span>
+                        <div class="segmented" role="radiogroup" aria-label="Cardiovascular Disease History">
+                            <label class="seg-option">
+                                <input type="radio" name="cardiovascular_history" value="0" required>
+                                <span>No (0)</span>
+                            </label>
+                            <label class="seg-option">
+                                <input type="radio" name="cardiovascular_history" value="1">
+                                <span>Yes (1)</span>
+                            </label>
+                        </div>
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 4: Physical Measurements -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>4. Physical Measurements</h2>
+                </div>
+
+                <div class="field-grid">
+                    <div class="field" data-field="bmi">
+                        <div class="label-row">
+                            <label for="bmi">Body Mass Index (BMI)</label>
+                            <div class="label-meta">
+                                <span class="range-hint">kg/m² | 15 – 45</span>
+                                <button type="button" class="calc-toggle-btn" id="bmi-calc-toggle"
+                                    aria-expanded="false" aria-controls="bmi-calc-box">Calculate</button>
+                            </div>
+                        </div>
+                        <input type="number" id="bmi" name="bmi" min="15" max="45" step="0.1" data-type="float" required
+                            placeholder="Normal: 18.5 – 24.9">
+
+                        <div id="bmi-calc-box" class="mini-calc hidden">
+                            <div class="mini-calc-grid">
+                                <div class="mini-calc-field">
+                                    <span>Weight (kg)</span>
+                                    <input type="number" id="calc-weight-kg" min="20" max="300" step="0.1"
+                                        placeholder="e.g., 75" data-calc-input="true">
+                                </div>
+                                <div class="mini-calc-field">
+                                    <span>Height (cm)</span>
+                                    <input type="number" id="calc-height-cm" min="100" max="250" step="0.1"
+                                        placeholder="e.g., 172" data-calc-input="true">
+                                </div>
+                            </div>
+                            <div class="mini-calc-actions">
+                                <span id="bmi-calc-msg" class="helper-msg">Enter weight and height to compute BMI.</span>
+                                <button type="button" id="apply-bmi-btn" class="btn btn-secondary btn-sm">Apply</button>
+                            </div>
+                        </div>
+
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="waist_to_hip_ratio">
+                        <div class="label-row">
+                            <label for="waist_to_hip_ratio">Waist-to-Hip Ratio</label>
+                            <div class="label-meta">
+                                <span class="range-hint">Ratio | 0.60 – 1.30</span>
+                                <button type="button" class="calc-toggle-btn" id="whr-calc-toggle"
+                                    aria-expanded="false" aria-controls="whr-calc-box">Calculate</button>
+                            </div>
+                        </div>
+                        <input type="number" id="waist_to_hip_ratio" name="waist_to_hip_ratio" min="0.6" max="1.3"
+                            step="0.01" data-type="float" required placeholder="e.g., 0.85">
+
+                        <div id="whr-calc-box" class="mini-calc hidden">
+                            <div class="mini-calc-grid">
+                                <div class="mini-calc-field">
+                                    <span>Waist Circumference (cm)</span>
+                                    <input type="number" id="calc-waist-cm" min="40" max="220" step="0.1"
+                                        placeholder="e.g., 85" data-calc-input="true">
+                                </div>
+                                <div class="mini-calc-field">
+                                    <span>Hip Circumference (cm)</span>
+                                    <input type="number" id="calc-hip-cm" min="50" max="220" step="0.1"
+                                        placeholder="e.g., 100" data-calc-input="true">
+                                </div>
+                            </div>
+                            <div class="mini-calc-actions">
+                                <span id="whr-calc-msg" class="helper-msg">Enter waist and hip in cm.</span>
+                                <button type="button" id="apply-whr-btn" class="btn btn-secondary btn-sm">Apply</button>
+                            </div>
+                        </div>
+
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="systolic_bp">
+                        <label for="systolic_bp">Systolic Blood Pressure <span class="range-hint">mmHg | 70 – 240
+                                (Integer)</span></label>
+                        <input type="number" id="systolic_bp" name="systolic_bp" min="70" max="240" step="1"
+                            data-type="int" required placeholder="Normal: &lt; 120">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="diastolic_bp">
+                        <label for="diastolic_bp">Diastolic Blood Pressure <span class="range-hint">mmHg | 40 – 140
+                                (Integer)</span></label>
+                        <input type="number" id="diastolic_bp" name="diastolic_bp" min="40" max="140" step="1"
+                            data-type="int" required placeholder="Normal: &lt; 80">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="heart_rate">
+                        <label for="heart_rate">Resting Heart Rate <span class="range-hint">bpm | 35 – 180
+                                (Integer)</span></label>
+                        <input type="number" id="heart_rate" name="heart_rate" min="35" max="180" step="1"
+                            data-type="int" required placeholder="e.g., 72">
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 5: Lipid Panel -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>5. Lipid Panel</h2>
+                </div>
+
+                <div class="field-grid field-grid-2">
+                    <div class="field" data-field="cholesterol_total">
+                        <label for="cholesterol_total">Total Cholesterol <span class="range-hint">mg/dL | 80 –
+                                450</span></label>
+                        <input type="number" id="cholesterol_total" name="cholesterol_total" min="80" max="450"
+                            step="any" data-type="float" required placeholder="Target: &lt; 200">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="hdl_cholesterol">
+                        <label for="hdl_cholesterol">HDL (Good) Cholesterol <span class="range-hint">mg/dL | 10 –
+                                150</span></label>
+                        <input type="number" id="hdl_cholesterol" name="hdl_cholesterol" min="10" max="150" step="any"
+                            data-type="float" required placeholder="Target: &gt; 40 (M) / &gt; 50 (F)">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="ldl_cholesterol">
+                        <label for="ldl_cholesterol">LDL (Bad) Cholesterol <span class="range-hint">mg/dL | 20 –
+                                350</span></label>
+                        <input type="number" id="ldl_cholesterol" name="ldl_cholesterol" min="20" max="350" step="any"
+                            data-type="float" required placeholder="Target: &lt; 100">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="triglycerides">
+                        <label for="triglycerides">Triglycerides <span class="range-hint">mg/dL | 30 –
+                                500</span></label>
+                        <input type="number" id="triglycerides" name="triglycerides" min="30" max="500" step="any"
+                            data-type="float" required placeholder="Target: &lt; 150">
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Group 6: Glucose & Insulin Markers -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>6. Glucose &amp; Insulin Markers</h2>
+                </div>
+
+                <div class="field-grid field-grid-2">
+                    <div class="field" data-field="glucose_fasting">
+                        <label for="glucose_fasting">Fasting Glucose (8h+) <span class="range-hint">mg/dL | 50 –
+                                400</span></label>
+                        <input type="number" id="glucose_fasting" name="glucose_fasting" min="50" max="400" step="any"
+                            data-type="float" required placeholder="Normal: 70 – 99">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="glucose_postprandial">
+                        <label for="glucose_postprandial">Postprandial Glucose (2h) <span class="range-hint">mg/dL | 60
+                                – 500</span></label>
+                        <input type="number" id="glucose_postprandial" name="glucose_postprandial" min="60" max="500"
+                            step="any" data-type="float" required placeholder="Normal: &lt; 140">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="insulin_level">
+                        <label for="insulin_level">Serum Insulin <span class="range-hint">µU/mL | 1 –
+                                100</span></label>
+                        <input type="number" id="insulin_level" name="insulin_level" min="1" max="100" step="0.01"
+                            data-type="float" required placeholder="e.g., 9.50">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <div class="field" data-field="hba1c">
+                        <label for="hba1c">Glycated Hemoglobin (HbA1c) <span class="range-hint">% | 3.5 –
+                                16.0</span></label>
+                        <input type="number" id="hba1c" name="hba1c" min="3.5" max="16" step="0.01" data-type="float"
+                            required placeholder="Normal: &lt; 5.7%">
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: PERSONALIZED REPORT ENGINE (LOCAL OR API KEY) -->
+            <section class="card">
+                <div class="section-header">
+                    <span class="step-tag">STEP 03 — HEALTH &amp; DIET REPORT ENGINE</span>
+                    <h2>Personalized Action Plan Configuration</h2>
+                    <p class="section-desc">
+                        Choose how to generate your personalized nutrition and lifestyle report based on your clinical
+                        profile.
+                    </p>
+                </div>
+
+                <div class="engine-top-bar">
+                    <div class="mode-switch" role="tablist" aria-label="Report Generation Mode">
+                        <button type="button" class="mode-btn active" data-mode="local" role="tab" aria-selected="true">
+                            Local Installed Model
+                        </button>
+                        <button type="button" class="mode-btn" data-mode="api" role="tab" aria-selected="false">
+                            Cloud API Key
+                        </button>
+                    </div>
+
+                    <div class="lang-selector-box">
+                        <label for="report-language">Report Language</label>
+                        <select id="report-language" name="report_language">
+                            <option value="English">English</option>
+                            <option value="Arabic">Arabic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Local Model Panel -->
+                <div id="local-config" class="engine-panel">
+                    <div class="field-grid field-grid-2">
+                        <div class="field">
+                            <label for="local-model-select">Detected Local Models</label>
+                            <div class="inline-control">
+                                <select id="local-model-select" name="local_model">
+                                    <option value="">Scanning local models...</option>
+                                </select>
+                                <button type="button" id="refresh-models-btn"
+                                    class="btn btn-secondary btn-sm">Refresh</button>
+                            </div>
+                            <span id="local-model-note" class="helper-msg">Queries your local runtime (e.g., Ollama /
+                                Gemma) via backend.</span>
+                        </div>
+
+                        <div class="field">
+                            <label for="local-endpoint">Local Runtime URL <span
+                                    class="range-hint">Optional</span></label>
+                            <input type="url" id="local-endpoint" name="local_endpoint" value="http://localhost:11434"
+                                placeholder="http://localhost:11434">
+                            <span class="helper-msg">Change only if your local server runs on a different port.</span>
+                        </div>
+
+                        <div class="field field-full">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="fast-mode-toggle">
+                                <span>Fast Mode (skip internal thinking steps for faster response)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cloud API Panel -->
+                <div id="api-config" class="engine-panel hidden">
+                    <div class="field-grid field-grid-2">
+                        <div class="field">
+                            <label for="api-provider">API Provider</label>
+                            <select id="api-provider" name="api_provider">
+                                <option value="gemini">Google Gemini</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="groq">Groq</option>
+                                <option value="openrouter">OpenRouter</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="api-key">API Key</label>
+                            <input type="password" id="api-key" name="api_key" autocomplete="off"
+                                placeholder="Paste your API key">
+                            <span class="error-msg"></span>
+                            <span class="helper-msg">Used strictly for generating this session's report; not
+                                stored.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUBMIT BAR -->
+            <div class="action-bar">
+                <button type="button" id="reset-btn" class="btn btn-secondary">Clear Form</button>
+                <button type="submit" id="submit-btn" class="btn btn-primary">Run Prediction &amp; Generate
+                    Report</button>
+            </div>
+        </form>
+
+        <!-- STEP 4: PREDICTION & PERSONALIZED REPORT OUTPUT -->
+        <section id="results-section" class="results-stack hidden" aria-live="polite">
+
+            <!-- Prediction Verdict + SHAP Explanation + Biomarkers -->
+            <div class="card verdict-card">
+                <div class="verdict-top">
+                    <div>
+                        <span class="step-tag">MODEL PREDICTION</span>
+                        <h2 id="verdict-title">Analyzing...</h2>
+                        <p id="verdict-meta" class="section-desc"></p>
+                    </div>
+                    <div class="probability-box">
+                        <span class="prob-label">Risk Probability</span>
+                        <strong id="verdict-prob">--%</strong>
+                    </div>
+                </div>
+
+                <div class="prob-bar-track">
+                    <div id="verdict-bar" class="prob-bar-fill" style="width: 0%;"></div>
+                </div>
+
+                <!-- Explainable AI: Top 5 SHAP Feature Contributions -->
+                <div id="shap-section" class="shap-section hidden">
+                    <div class="shap-header">
+                        <h3>Key Risk Drivers (SHAP Explanation)</h3>
+                        <div class="shap-legend">
+                            <span class="legend-item"><span class="legend-swatch swatch-solid"></span>Increases Risk</span>
+                            <span class="legend-item"><span class="legend-swatch swatch-outline"></span>Reduces Risk</span>
+                        </div>
+                    </div>
+                    <div id="shap-bars" class="shap-bars"></div>
+                </div>
+
+                <!-- Clinical Indicators Reference Table -->
+                <div class="table-wrapper">
+                    <h3>Clinical Biomarker Breakdown</h3>
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th>Indicator</th>
+                                <th>Entered Value</th>
+                                <th>Reference Target</th>
+                                <th>Classification</th>
+                            </tr>
+                        </thead>
+                        <tbody id="biomarker-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Personalized Health & Diet Report -->
+            <div class="card report-card">
+                <div class="report-header">
+                    <div>
+                        <span class="step-tag">PERSONALIZED CARE PLAN</span>
+                        <h2>Health &amp; Nutrition Report</h2>
+                        <p id="report-engine-meta" class="section-desc"></p>
+                    </div>
+                    <div class="report-actions">
+                        <button type="button" id="export-docx-btn" class="btn btn-secondary btn-sm">Export Word (.docx)</button>
+                        <button type="button" id="print-btn" class="btn btn-secondary btn-sm">Print / Save PDF</button>
+                    </div>
+                </div>
+
+                <div id="report-loading" class="loading-box hidden">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span id="report-loading-text">Starting report generation...</span>
+                </div>
+
+                <details id="thinking-box" class="thinking-box hidden" open>
+                    <summary id="thinking-summary">Model Thinking Process (Live)</summary>
+                    <div id="thinking-content" class="thinking-body"></div>
+                </details>
+
+                <div id="report-content" class="report-body"></div>
+
+                <p class="disclaimer">
+                    Disclaimer: This tool is for academic screening and educational planning only. It does not replace
+                    clinical diagnosis or medical advice from a licensed physician.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

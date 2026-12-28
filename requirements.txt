@@ -1,4 +1,10 @@
-streamlit
+flask
 catboost
 pandas
 numpy
+scikit-learn
+joblib
+requests
+pypdf
+rapidocr-onnxruntime
+python-docx
